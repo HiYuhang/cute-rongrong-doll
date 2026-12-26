@@ -1,11 +1,31 @@
 # 可爱蓉蓉玩偶互动
 
-一个可以在微信中打开的可爱卡通玩偶互动网页。
+一个可以在微信中打开的可爱卡通玩偶互动网页。点击玩偶或按钮，蓉蓉会做出可爱的反应和说话。
 
-## 使用方法
+## 使用步骤
 
-1. 在仓库 Settings → Pages 中，Source 选择 `Deploy from a branch`，Branch 选择 `main` / `/ (root)`。
-2. 保存后等待1-2分钟，访问 `https://hiyuhang.github.io/cute-rongrong-doll/` 即可。
-3. 用微信打开该链接，点击玩偶或按钮即可互动。
+1. **上传玩偶图片**：
+   - 下载下面生成的可爱蓉蓉图片（或使用你自己的图片）
+   - 在仓库中上传为 `rongrong.jpg`（直接拖拽到仓库页面或使用 Add file → Upload files）
 
-点击玩偶会打招呼，按钮可以让蓉蓉跳舞、抱抱、开心、害羞哦~
+2. **启用 GitHub Pages**：
+   - 进入仓库 Settings → Pages
+   - Source 选择 **Deploy from a branch**
+   - Branch 选择 **main**，文件夹选择 **/ (root)**
+   - 点击 Save
+
+3. 等待 1-2 分钟后，访问：
+   **https://hiyuhang.github.io/cute-rongrong-doll/**
+
+4. 用微信扫一扫或打开该链接，即可和可爱蓉蓉互动！
+
+## 互动说明
+
+- 点击玩偶：打招呼 + 跳起来
+- 👋 打招呼：随机可爱话语
+- 💃 跳舞：蓉蓉会摇摆跳舞
+- 🤗 抱抱：温暖的抱抱
+- 😄 开心：开心到飞起
+- 😳 害羞：脸红红的害羞模式
+
+享受和可爱蓉蓉玩耍的乐趣吧！
