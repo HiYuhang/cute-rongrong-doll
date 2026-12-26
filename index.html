@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>可爱蓉蓉玩偶互动</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #fff5f8 50%, #ffe4f0 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #d4567a;
+  }
+  h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+  }
+  .subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+  .doll-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 10px 0 30px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .doll {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(212, 86, 122, 0.2);
+    transition: transform 0.3s ease;
+  }
+  .doll.bounce {
+    animation: bounce 0.6s ease;
+  }
+  .doll.dance {
+    animation: dance 1.2s ease infinite;
+  }
+  .doll.shy {
+    animation: shy 0.8s ease;
+  }
+  .doll.happy {
+    animation: happy 0.7s ease;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-30px) scale(1.05); }
+    60% { transform: translateY(-10px) scale(1.02); }
+  }
+  @keyframes dance {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(-8deg) translateY(-10px); }
+    50% { transform: rotate(0deg) translateY(-5px); }
+    75% { transform: rotate(8deg) translateY(-10px); }
+  }
+  @keyframes shy {
+    0%, 100% { transform: scale(1) rotate(0); }
+    50% { transform: scale(0.95) rotate(-3deg); }
+  }
+  @keyframes happy {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .speech {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-size: 15px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .speech.show {
+    opacity: 1;
+  }
+  .speech:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 8px 0;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 360px;
+  }
+  button {
+    background: linear-gradient(135deg, #ff8fb1, #ff6b9d);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 6px rgba(255, 107, 157, 0.3);
+  }
+  .hint {
+    margin-top: 25px;
+    font-size: 12px;
+    opacity: 0.6;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>💖 可爱蓉蓉 💖</h1>
+  <p class="subtitle">点击玩偶或按钮和我互动吧~</p>
+  
+  <div class="doll-container" id="dollContainer">
+    <div class="speech" id="speech">你好呀！我是蓉蓉~</div>
+    <img class="doll" id="doll" src="rongrong.jpg" alt="可爱蓉蓉玩偶">
+  </div>
+  
+  <div class="buttons">
+    <button onclick="sayHi()">👋 打招呼</button>
+    <button onclick="dance()">💃 跳舞</button>
+    <button onclick="hug()">🤗 抱抱</button>
+    <button onclick="happy()">😄 开心</button>
+    <button onclick="shy()">😳 害羞</button>
+  </div>
+  
+  <p class="hint">在微信中打开效果更佳 · 轻触互动</p>
+
+<script>
+const doll = document.getElementById('doll');
+const speech = document.getElementById('speech');
+const container = document.getElementById('dollContainer');
+
+const messages = {
+  hi: ["你好呀！我是可爱的蓉蓉~", "今天也要开心哦！", "摸摸我的头吧 ✨", "见到你真高兴！"],
+  dance: ["看我跳舞~ 💃", "跳起来啦！", "跟着节奏一起摇~", "好开心好开心！"],
+  hug: ["抱抱你呀~ 🤗", "好温暖呢", "再抱一会儿嘛", "喜欢和你在一起"],
+  happy: ["哈哈哈好开心！", "笑得停不下来~", "今天超幸福的！", "开心到飞起 ✨"],
+  shy: ["人家有点害羞啦...", "别一直盯着我看嘛", "脸红了啦 >///<", "小声说话哦"]
+};
+
+function showSpeech(text) {
+  speech.textContent = text;
+  speech.classList.add('show');
+  setTimeout(() => speech.classList.remove('show'), 2200);
+}
+
+function clearAnim() {
+  doll.className = 'doll';
+}
+
+function sayHi() {
+  clearAnim();
+  doll.classList.add('bounce');
+  showSpeech(messages.hi[Math.floor(Math.random() * messages.hi.length)]);
+  setTimeout(clearAnim, 600);
+}
+
+function dance() {
+  clearAnim();
+  doll.classList.add('dance');
+  showSpeech(messages.dance[Math.floor(Math.random() * messages.dance.length)]);
+  setTimeout(() => {
+    clearAnim();
+  }, 2400);
+}
+
+function hug() {
+  clearAnim();
+  doll.classList.add('happy');
+  showSpeech(messages.hug[Math.floor(Math.random() * messages.hug.length)]);
+  setTimeout(clearAnim, 700);
+}
+
+function happy() {
+  clearAnim();
+  doll.classList.add('happy');
+  showSpeech(messages.happy[Math.floor(Math.random() * messages.happy.length)]);
+  setTimeout(clearAnim, 700);
+}
+
+function shy() {
+  clearAnim();
+  doll.classList.add('shy');
+  showSpeech(messages.shy[Math.floor(Math.random() * messages.shy.length)]);
+  setTimeout(clearAnim, 800);
+}
+
+// Click / tap on doll
+container.addEventListener('click', () => {
+  sayHi();
+});
+
+// Prevent double tap zoom on WeChat
+document.addEventListener('touchstart', function(e) {
+  if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+</script>
+</body>
+</html>
